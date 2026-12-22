@@ -1,0 +1,31 @@
+﻿Scenario ID,Module,Test Scenario Description,Priority,Test Type,Expected Result / Notes,UAT Result
+HA1-TS003,HA-1: Needs Assessment (Room Type),Click Confirm without selecting a room type,High,UAT,Display red error 'Please select a room type' and block navigation,Pass
+HA1-TS006,HA-1: Needs Assessment (Area),"Enter invalid custom area (text, 0, negative, > 1,000 sqm)",High,UAT,"Display validation error (must be > 0 and <= 1,000 sqm) and block navigation",Pass
+HA1-TS007,HA-1: Needs Assessment (Area),"Leave area empty (no preset range, no custom value)",Medium,UAT,Allow confirmation; area is passed as Null without error,Pass
+HA1-TS014,HA-1: Needs Assessment (Budget),Leave budget empty,Medium,UAT,Allow confirmation; budget is passed as Null without error,Pass
+HA2-TS002,HA-2: Recommendations (Criteria),Open HA-2 with Null area and Null budget from HA-1,High,UAT,Show 'Not provided' for area and 'No budget limit'; do not convert Null to 0,Pass
+HA2-TS006,HA-2: Recommendations (Matching),Select 2-3 styles in HA-1,High,UAT,Use union matching; rank items with more matched styles first under 'Best Match',Pass
+HA2-TS009,HA-2: Recommendations (Budget Filter),Enter budget with upper cap (boundary test: 110% and 110% + 1 VND),High,UAT,Only display items <= 110% of budget; hide items > 110%,Pass
+HA2-TS021,HA-2: Recommendations (Favorites),Log in or register successfully from Save to Favorites flow,High,UAT,"Return to the exact detail view, auto-save item, show 'Saved' status",Pass
+HA2-TS027,HA-2: Recommendations (Favorites),Simulate network disconnection while saving favorite,High,UAT,"Show offline error, do not save, stay on detail view for retry",Fail - Still saved while offline
+HA3-TS005,HA-3: Combo Customization (Qty),Increase item quantity up to maximum available stock,High,UAT,"Disable '+' button, show 'Max reached', prevent exceeding stock",Pass
+HA3-TS009,HA-3: Combo Customization (Add Item),Open Add Item list,High,UAT,Display eligible items with stock > 1; exclude items with stock <= 1,Pass
+HA3-TS016,HA-3: Combo Customization (Price),Customize combo so total price exceeds HA-1 budget,Medium,UAT,Allow customization and saving with no budget-exceeded warning,Pass
+HA3-TS020,HA-3: Combo Customization (Exit),Reload or close tab with unsaved changes,Medium,UAT,Browser prompts warning before leaving page,Fail - Reload resets to HA-1
+HA3-TS026,HA-3: Combo Customization (Save),Edit and save the same customized combo a second time,High,UAT,Update the existing favorite entry to latest version without duplicates; keep master combo intact,Pass
+HA3-TS027,HA-3: Combo Customization (Save),Simulate network disconnection while saving customized combo,High,UAT,"Show network error, do not save, retain edits for retry",Fail - Still saved while offline
+HA4-TS002,HA-4: Consultation Booking (Open Form),Click 'Book Experience' CTA from HA-3,High,UAT,Open HA-4 with active plan attached; allow switching from default 'Consultation',Fail - CTA not connected to form
+HA4-TS008,HA-4: Consultation Booking (Summary),"Verify plan summary (room, suggestion type, items, qty, prices, total)",High,UAT,Match exact customized snapshot passed from HA-3,Fail - Prototype used static mock plan
+HA4-TS010,HA-4: Consultation Booking (Validation),"Submit full name with 1, 2, 100, 101 characters after trim",High,UAT,Accept 2-100 characters; block outside range with inline error,Pass
+HA4-TS012,HA-4: Consultation Booking (Validation),"Enter valid phone format (10 digits starting with 0, or +84 + 9 digits)",High,UAT,Accept both formats and store as string to preserve leading 0 or '+',Pass
+HA4-TS025,HA-4: Consultation Booking (Error Handling),Simulate server error before commit completes,High,UAT,"Do not show success; keep form, snapshot, and submission ID with Retry button",Pass
+HA4-TS026,HA-4: Consultation Booking (Idempotency),"Simulate commit succeeded but response lost, then click Retry",High,UAT,Return existing record and request ID without creating a duplicate,Fail - Could not simulate lost response
+HA5-TS007,HA-5: Admin (Categories),Save Parent Category without selecting any Room,High,UAT,"Block save, show error requiring at least one room, retain inputs",Pass
+HA5-TS016,HA-5: Admin (Products),"Filter products by Category, Room, Style, and Stock Status",High,UAT,Return only products matching combined filter criteria,Fail - Filter UI not implemented
+HA5-TS018,HA-5: Admin (Products),Attempt to assign multiple Parent Categories to one product,High,UAT,Restrict product to exactly one Parent Category,Pass
+HA5-TS026,HA-5: Admin (Bulk Import),Download CSV/XLSX import template,High,UAT,Provide both .csv and .xlsx templates matching BRD spec,Fail - Only CSV template available
+HA5-TS027,HA-5: Admin (Bulk Import),Upload unsupported file type vs valid .csv/.xlsx,High,UAT,Reject unsupported formats; accept valid .csv and .xlsx,Fail - Prototype rejected valid XLSX
+HA5-TS043,HA-5: Admin (Priority),Reorder Parent Categories globally,High,UAT,Save global priority order without requiring pre-selected room,Pass
+TK-TS010,Account: Auth & RBAC,Attempt to log in with Admin account on customer login form,High,UAT,Block login and prompt to use Admin portal,Pass
+TK-TS031,Account: Auth & RBAC,Guest uses Modules HA-1 through HA-4 without logging in,High,UAT,"Allow browsing, customizing, and inquiry submission; prompt login only on Save/Favorite",Pass
+AD-TS006,Admin Account: RBAC,Attempt to log in with customer account on Admin portal,High,UAT,Deny Admin access and block entry to HA-5,Pass
