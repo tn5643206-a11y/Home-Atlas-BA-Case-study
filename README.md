@@ -29,11 +29,13 @@ home-atlas-ba-case-study/
 │   ├── brd-excerpt.md
 │   └── backlog-user-stories-sample.md
 ├── diagrams/
-│   ├── bpmn-as-is.png
-│   ├── bpmn-to-be.png
-│   └── drawio-sources/
-├── ui-flows/
-│   ├── figma-flow-overview.png
+│   ├── bpmn-ha-1-needs-assessment.png
+│   ├── bpmn-ha-2-recommendations.png
+│   ├── bpmn-ha-3-combo-customization.png
+│   ├── bpmn-ha-4-consultation-booking.png
+│   └── bpmn-ha-5-admin-overview.png
+├── prototypes/
+│   ├── full-prototype-5-modules.html
 │   └── notes.md
 └── qa-uat/
     └── uat-test-scenarios-sample.csv
