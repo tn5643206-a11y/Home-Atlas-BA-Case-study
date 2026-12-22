@@ -33,7 +33,7 @@ home-atlas-ba-case-study/
 │   ├── bpmn-ha-2-recommendations.png
 │   ├── bpmn-ha-3-combo-customization.png
 │   ├── bpmn-ha-4-consultation-booking.png
-│   └── bpmn-ha-5-admin-overview.png
+│   └── bpmn-ha-5-admin-overview.drawio
 ├── prototypes/
 │   ├── full-prototype-5-modules.html
 │   └── notes.md
