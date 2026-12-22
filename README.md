@@ -7,7 +7,7 @@ A sanitized Business Analysis portfolio case study based on my 10-week internshi
 - **Product:** Interior Product Recommendation Mini App
 - **Core Problem:** Customers often struggle to choose cohesive furniture that fits both their preferred aesthetic style and budget. The app streamlines discovery by recommending tailored products, allowing combo customization, and booking consultations.
 - **Role:** Business Analyst Intern (working in a 3-person product team alongside the Product Owner/Mentor and a fellow BA intern)
-- **Tools Used:** Draw.io (BPMN 2.0), Jira, Figma, Google Docs, MS Excel
+- **Tools Used:** Draw.io (BPMN 2.0), Jira, Figma, Google Docs, Microsoft Word
 
 ## Scope (5 Core Modules)
 
